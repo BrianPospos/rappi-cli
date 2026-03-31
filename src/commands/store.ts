@@ -34,7 +34,7 @@ if (store.corridors?.length) {
       title: corridor.name,
       head: ["ID", "Product", "Price", ""],
       rows: corridor.products?.map((p: any) => {
-        const price = `$${p.price.toLocaleString("es-CO")}`;
+        const price = `$${p.price.toLocaleString("es-AR")}`;
         const flags = [
           !p.in_stock ? dim("OUT OF STOCK") : null,
           p.has_toppings ? dim("[+options]") : null,

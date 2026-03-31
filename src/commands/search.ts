@@ -21,7 +21,7 @@ console.log(`\n  ${rappiOrangeBold(`Results for "${query}"`)}\n`);
 
 for (const store of result.stores) {
   const shipping = store.shipping_cost
-    ? `$${store.shipping_cost.toLocaleString("es-CO")}`
+    ? `$${store.shipping_cost.toLocaleString("es-AR")}`
     : "Free";
 
   console.log(`  ${bold(`[${store.store_id}]`)} ${store.store_name}`);
@@ -32,7 +32,7 @@ for (const store of result.stores) {
     printTable({
       head: ["ID", "Product", "Price", ""],
       rows: store.products.slice(0, 3).map((p) => {
-        const price = `$${p.price.toLocaleString("es-CO")}`;
+        const price = `$${p.price.toLocaleString("es-AR")}`;
         const flags = [
           p.discount > 0 ? `${dim(`-${p.discount}%`)}` : null,
           !p.in_stock ? dim("OUT OF STOCK") : null,

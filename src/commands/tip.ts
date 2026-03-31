@@ -18,7 +18,7 @@ const resolved = await resolveStoreType(storeType, config);
 await withSpinner("Setting tip...", () => setTip(resolved, tip, config));
 
 if (tip > 0) {
-  console.log(`\n${ok(`Tip set to ${bold(`$${tip.toLocaleString("es-CO")}`)}`)}\n`);
+  console.log(`\n${ok(`Tip set to ${bold(`$${tip.toLocaleString("es-AR")}`)}`)}\n`);
 } else {
   console.log(`\n${ok("Tip removed")}\n`);
 }

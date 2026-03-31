@@ -45,11 +45,11 @@ if (!updated.length || updated.every((c) => !c.stores.length)) {
       console.log(`  ${bold(store.name)} ${dim(`[${store.id}]`)}`);
       for (const p of store.products) {
         const price = p.total > 0
-          ? `$${p.total.toLocaleString("es-CO")}`
-          : `$${p.price.toLocaleString("es-CO")}`;
+          ? `$${p.total.toLocaleString("es-AR")}`
+          : `$${p.price.toLocaleString("es-AR")}`;
         console.log(`    ${p.name} ${dim(`x${p.units}`)} -- ${price}`);
       }
-      console.log(`  ${dim("Total")} ${bold(`$${store.total.toLocaleString("es-CO")}`)}\n`);
+      console.log(`  ${dim("Total")} ${bold(`$${store.total.toLocaleString("es-AR")}`)}\n`);
     }
   }
 }

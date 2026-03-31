@@ -19,7 +19,7 @@ printTable({
   head: ["ID", "Name", "ETA", "Shipping", "Rating", ""],
   rows: catalog.stores.map((s) => {
     const shipping = s.shipping_cost
-      ? `$${s.shipping_cost.toLocaleString("es-CO")}`
+      ? `$${s.shipping_cost.toLocaleString("es-AR")}`
       : "Free";
     const rating = s.score ? `${s.score}` : null;
     const status = !s.is_available ? warn("CLOSED") : null;

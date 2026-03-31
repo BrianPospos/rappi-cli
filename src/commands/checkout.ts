@@ -11,7 +11,7 @@ const resolved = await resolveStoreType(storeType, config);
 if (tipArg !== undefined) {
   const tip = parseInt(tipArg);
   await setTip(resolved, tip, config);
-  console.log(tip > 0 ? `\n  ${success("\u2713")} Tip set to ${bold(`$${tip.toLocaleString("es-CO")}`)}` : `\n  ${success("\u2713")} Tip removed`);
+  console.log(tip > 0 ? `\n  ${success("\u2713")} Tip set to ${bold(`$${tip.toLocaleString("es-AR")}`)}` : `\n  ${success("\u2713")} Tip removed`);
 }
 
 const cart = await withSpinner("Preparing checkout...", () => recalculateCart(resolved, config));
@@ -32,8 +32,8 @@ for (const store of cart.stores) {
     head: ["Product", "Qty", "Price", ""],
     rows: store.products.map((p: any) => {
       const price = p.total > 0
-        ? `$${p.total.toLocaleString("es-CO")}`
-        : `$${p.price.toLocaleString("es-CO")}`;
+        ? `$${p.total.toLocaleString("es-AR")}`
+        : `$${p.price.toLocaleString("es-AR")}`;
       const avail = p.available ? null : warn("not available");
       return [p.name, `x${p.units}`, price, avail];
     }),
@@ -42,11 +42,11 @@ for (const store of cart.stores) {
   if (store.charges?.length) {
     for (const c of store.charges) {
       if (c.total > 0) {
-        console.log(`  ${dim(c.charge_type)}  $${c.total.toLocaleString("es-CO")}`);
+        console.log(`  ${dim(c.charge_type)}  $${c.total.toLocaleString("es-AR")}`);
       }
     }
   }
-  console.log(`  ${dim("ETA")} ${store.eta_label}  ${dim("Store total")} ${bold(`$${store.total.toLocaleString("es-CO")}`)}\n`);
+  console.log(`  ${dim("ETA")} ${store.eta_label}  ${dim("Store total")} ${bold(`$${store.total.toLocaleString("es-AR")}`)}\n`);
 }
 
 // Order summary

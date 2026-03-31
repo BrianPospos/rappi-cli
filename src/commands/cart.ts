@@ -21,23 +21,23 @@ for (const cart of carts) {
       head: ["Product", "Qty", "Price"],
       rows: store.products.map((p) => {
         const price = p.total > 0
-          ? `$${p.total.toLocaleString("es-CO")}`
-          : `$${p.price.toLocaleString("es-CO")}`;
+          ? `$${p.total.toLocaleString("es-AR")}`
+          : `$${p.price.toLocaleString("es-AR")}`;
         return [p.name, `x${p.units}`, price];
       }),
     });
 
     if (store.charges?.length) {
       for (const c of store.charges) {
-        console.log(`  ${dim(c.charge_type)}  $${c.total.toLocaleString("es-CO")}`);
+        console.log(`  ${dim(c.charge_type)}  $${c.total.toLocaleString("es-AR")}`);
       }
     }
-    console.log(`  ${dim("Store total")}  ${bold(`$${store.total.toLocaleString("es-CO")}`)}`);
+    console.log(`  ${dim("Store total")}  ${bold(`$${store.total.toLocaleString("es-AR")}`)}`);
     console.log();
   }
 
-  console.log(`  ${dim("Products")}   $${cart.product_total.toLocaleString("es-CO")}`);
-  console.log(`  ${dim("Shipping")}   $${cart.shipping_total.toLocaleString("es-CO")}`);
-  console.log(`  ${bold("Sub-total")}  ${bold(`$${cart.sub_total.toLocaleString("es-CO")}`)}`);
+  console.log(`  ${dim("Products")}   $${cart.product_total.toLocaleString("es-AR")}`);
+  console.log(`  ${dim("Shipping")}   $${cart.shipping_total.toLocaleString("es-AR")}`);
+  console.log(`  ${bold("Sub-total")}  ${bold(`$${cart.sub_total.toLocaleString("es-AR")}`)}`);
   console.log();
 }

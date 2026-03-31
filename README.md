@@ -9,7 +9,7 @@
 [![npm version](https://img.shields.io/npm/v/rappi-cli.svg)](https://www.npmjs.com/package/rappi-cli)
 [![GitHub](https://img.shields.io/github/stars/camilocbarrera/rappi-cli.svg?style=social)](https://github.com/camilocbarrera/rappi-cli)
 
-Order from [Rappi](https://www.rappi.com.co/) directly from the terminal, via REST API, or as an MCP server for Claude. Built with Bun, TypeScript, Zod, and Hono.
+Order from [Rappi](https://www.rappi.com.ar/) directly from the terminal, via REST API, or as an MCP server for Claude. Built with Bun, TypeScript, Zod, and Hono.
 
 ## Install
 

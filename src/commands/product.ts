@@ -33,7 +33,7 @@ for (const cat of data.categories) {
     title: `${cat.description}${required} ${dim(`[${range}]`)}`,
     head: ["ID", "Option", "Price", ""],
     rows: cat.toppings.map((t) => {
-      const price = t.price > 0 ? `+$${t.price.toLocaleString("es-CO")}` : null;
+      const price = t.price > 0 ? `+$${t.price.toLocaleString("es-AR")}` : null;
       const status = !t.is_available ? dim("unavailable") : null;
       return [String(t.id), t.description, price, status];
     }),

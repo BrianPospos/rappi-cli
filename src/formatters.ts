@@ -1,7 +1,7 @@
 import { IMAGES_BASE_URL } from "./constants";
 
 export function formatPrice(amount: number): string {
-  return `$${amount.toLocaleString("es-CO")}`;
+  return `$${amount.toLocaleString("es-AR")}`;
 }
 
 export function imageUrl(path: string, prefix = "products"): string {

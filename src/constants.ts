@@ -1,4 +1,4 @@
-export const BASE_URL = "https://services.grability.rappi.com";
+export const BASE_URL = "https://services.rappi.com.ar/";
 export const IMAGES_BASE_URL = "https://images.rappi.com";
 export const DEFAULT_STORE_TYPE = "restaurant";
 export const DEFAULT_COORDS = { lat: 4.624335, lng: -74.063644 } as const;
@@ -7,11 +7,11 @@ export const API_PORT = 3100;
 
 export const DEFAULT_HEADERS: Record<string, string> = {
   accept: "application/json",
-  "accept-language": "es-CO",
+  "accept-language": "es-AR",
   "app-version": "e1de6be43aa29091011474615d7ac0810051c36a",
   needappsflyerid: "false",
-  origin: "https://www.rappi.com.co",
-  referer: "https://www.rappi.com.co/",
+  origin: "https://www.rappi.com.ar",
+  referer: "https://www.rappi.com.ar/",
   "user-agent":
     "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",
   vendor: "rappi",

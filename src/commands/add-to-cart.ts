@@ -71,10 +71,10 @@ for (const store of result.stores) {
 
   for (const p of store.products) {
     const amt = p.total > 0
-      ? `$${p.total.toLocaleString("es-CO")}`
-      : `$${p.price.toLocaleString("es-CO")}`;
+      ? `$${p.total.toLocaleString("es-AR")}`
+      : `$${p.price.toLocaleString("es-AR")}`;
     console.log(`    ${p.name} ${dim(`x${p.units}`)} -- ${amt}`);
   }
 
-  console.log(`\n  ${dim("Total")} ${bold(`$${store.total.toLocaleString("es-CO")}`)}\n`);
+  console.log(`\n  ${dim("Total")} ${bold(`$${store.total.toLocaleString("es-AR")}`)}\n`);
 }

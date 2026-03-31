@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 ## What is this
 
-**Rappi CLI** — a command-line interface to order from [Rappi](https://www.rappi.com.co/) directly from the terminal and Claude Code. Uses Rappi's internal web API (`services.grability.rappi.com`) with a Bearer token obtained via browser login or DevTools.
+**Rappi CLI** — a command-line interface to order from [Rappi](https://www.rappi.com.ar/) directly from the terminal and Claude Code. Uses Rappi's internal web API (`services.grability.rappi.com`) with a Bearer token obtained via browser login or DevTools.
 
 This CLI is designed to be used **from Claude Code** as the primary interface for ordering food, groceries, and more from Rappi without leaving the terminal.
 
@@ -24,7 +24,7 @@ rappi search "crepe de pollo"  # Search for food
 
 | Command | Description |
 |---------|-------------|
-| `rappi login [lat] [lng]` | Opens a Chromium browser at rappi.com.co/login. Log in with phone + WhatsApp OTP. Token is auto-captured and saved. Default location: Bogotá. |
+| `rappi login [lat] [lng]` | Opens a Chromium browser at rappi.com.ar/login. Log in with phone + WhatsApp OTP. Token is auto-captured and saved. Default location: Bogotá. |
 | `rappi setup <token> [lat] [lng]` | Manual token setup — paste a Bearer token from browser DevTools. Use when `login` doesn't work. |
 | `rappi whoami` | Shows authenticated user: name, email, phone, Prime status, current location. |
 
@@ -139,7 +139,7 @@ The CLI includes an MCP server (`src/mcp/index.ts`) that exposes 13 tools for Cl
 
 ## API Reference
 
-Base URL: `https://services.grability.rappi.com`
+Base URL: `https://services.rappi.com.ar/`
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -197,7 +197,7 @@ The orders endpoint (`GET /api/user-order-home/orders`) returns a nested structu
 
 - **Token expiry**: Bearer tokens (`ft.gAAAAA...`) expire. Re-run `rappi login` when you get auth errors.
 - **Store hours**: Most restaurants close late at night. Products show `$0` price when the store is closed.
-- **Prices**: All prices are in COP (Colombian Pesos).
+- **Prices**: All prices are in ARS (Argentinian Pesos).
 - **IDs in output**: Store IDs and product IDs are shown in brackets `[id]` — use these in subsequent commands.
 - **Toppings**: Some products require toppings (marked `[+options]`). Use `rappi product` to see options, then pass topping IDs to `add-to-cart`.
 - **storeType**: Default is `restaurant`. Other types exist for markets/pharmacies but aren't fully tested.

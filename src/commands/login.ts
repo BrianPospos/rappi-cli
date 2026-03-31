@@ -16,7 +16,7 @@ try {
   console.log(`  Or skip browser login and set your token manually:\n`);
   console.log(`    ${hint("rappi setup <bearer-token> [lat] [lng]")}\n`);
   console.log(`  ${dim("To get your token:")}`);
-  console.log(`  ${dim("1.")} Open ${hint("https://www.rappi.com.co")} in your browser`);
+  console.log(`  ${dim("1.")} Open ${hint("https://www.rappi.com.ar")} in your browser`);
   console.log(`  ${dim("2.")} Log in and open DevTools (F12) → Network tab`);
   console.log(`  ${dim("3.")} Find any request to ${hint("services.grability.rappi.com")}`);
   console.log(`  ${dim("4.")} Copy the Authorization header value ${dim("(starts with ft.gAAAAA...)")}\n`);
@@ -61,7 +61,7 @@ page.on("response", async (response) => {
   }
 });
 
-await page.goto("https://www.rappi.com.co/login");
+await page.goto("https://www.rappi.com.ar/login");
 
 console.log(`  ${dim("Waiting for you to log in...")}`);
 console.log(`  ${dim("(The browser will close automatically after login)")}\n`);

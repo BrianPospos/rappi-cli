@@ -28,9 +28,9 @@ console.log(`\n  ${rappiOrangeBold("Placing order")}\n`);
 for (const store of cart.stores) {
   console.log(`  ${bold(store.name)}`);
   for (const p of store.products) {
-    console.log(`    ${p.name} ${dim(`x${p.units}`)} -- $${p.total.toLocaleString("es-CO")}`);
+    console.log(`    ${p.name} ${dim(`x${p.units}`)} -- $${p.total.toLocaleString("es-AR")}`);
   }
-  console.log(`  ${dim("Total")} ${bold(`$${store.total.toLocaleString("es-CO")}`)}\n`);
+  console.log(`  ${dim("Total")} ${bold(`$${store.total.toLocaleString("es-AR")}`)}\n`);
 }
 
 try {

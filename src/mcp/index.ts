@@ -2,7 +2,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { loadConfig } from "../config";
+import { loadConfig, saveConfig } from "../config";
 import { imageUrl } from "../formatters";
 import { getUser, isPrime } from "../services/auth";
 import { getAddresses, setActiveAddress, reverseGeocode } from "../services/address";
@@ -18,7 +18,7 @@ const server = new McpServer({
   name: "rappi",
   version: "0.0.5",
   description: [
-    "Order food and groceries from Rappi. All prices are in COP (Colombian Pesos).",
+    "Order food and groceries from Rappi. All prices are in ARS (Argentinian Pesos).",
     "",
     "Order flow: search → get_product_options (if has_toppings) → add_to_cart → checkout_preview → confirm with user → place_order → track_orders",
     "",
@@ -79,7 +79,10 @@ server.tool(
     const { addresses } = await getAddresses(config);
     const addr = addresses.find((a) => a.id === address_id);
     if (!addr) return { content: [{ type: "text", text: `Address ${address_id} not found` }] };
-    await setActiveAddress(address_id, config);
+    try { await setActiveAddress(address_id, config); } catch {}
+    config.lat = addr.lat;
+    config.lng = addr.lng;
+    await saveConfig(config);
     return {
       content: [{ type: "text", text: `Address set to: ${addr.tag || addr.address} (${addr.address})` }],
     };
@@ -95,7 +98,7 @@ server.tool(
   async ({ query }) => {
     const config = await loadConfig();
     const result = await search(query, config);
-    const stores = result.stores.map((s) => ({
+    const stores = (result?.stores ?? []).map((s) => ({
       store_id: s.store_id,
       store_name: s.store_name,
       store_type: s.store_type,
@@ -204,7 +207,7 @@ server.tool(
       content: [{
         type: "text",
         text: store
-          ? `Added ${name} x${quantity} to cart\nStore: ${store.name}\nTotal: $${store.total.toLocaleString("es-CO")}`
+          ? `Added ${name} x${quantity} to cart\nStore: ${store.name}\nTotal: $${store.total.toLocaleString("es-AR")}`
           : "Added to cart",
       }],
     };
@@ -280,7 +283,7 @@ server.tool(
     const resolved = await resolveStoreType(store_type, config);
     await setTip(resolved, amount, config);
     return {
-      content: [{ type: "text", text: amount > 0 ? `Tip set to $${amount.toLocaleString("es-CO")}` : "Tip removed" }],
+      content: [{ type: "text", text: amount > 0 ? `Tip set to $${amount.toLocaleString("es-AR")}` : "Tip removed" }],
     };
   }
 );

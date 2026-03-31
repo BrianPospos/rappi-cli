@@ -13,7 +13,7 @@ if (data.active_orders?.length) {
       const store = o.store?.name ?? "Unknown";
       const state = o.state ?? "unknown";
       const eta = o.eta ? `${o.eta} min` : null;
-      const total = o.total ? `$${o.total.toLocaleString("es-CO")}` : null;
+      const total = o.total ? `$${o.total.toLocaleString("es-AR")}` : null;
       const delivery = o.delivery_method || null;
       return [String(o.id), store, state, eta, total, delivery];
     }),
